@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="INFRATEK DEVELOPMENTS LTD - A forward-thinking construction and real estate company in Nigeria delivering structurally sound, aesthetically refined, and technologically advanced developments.">
+    <meta name="keywords" content="construction, real estate, Nigeria, Ibadan, building, infrastructure, property development">
+    <meta name="author" content="INFRATEK DEVELOPMENTS LTD">
+    <meta name="theme-color" content="#f97316">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="INFRATEK DEVELOPMENTS LTD | Construction & Real Estate">
+    <meta property="og:description" content="Where Integrity Meets Infrastructure - Premium construction and real estate services in Nigeria">
+    <meta property="og:image" content="https://github.com/Affectionate200/INFRATEK/blob/main/co%20logo.jpg?raw=true">
+    
+    <title>INFRATEK DEVELOPMENTS LTD | Construction & Real Estate</title>
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://github.com">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+        
+        @media (max-width: 320px) {
+            html { font-size: 14px; }
+        }
+        
+        @media (min-width: 1920px) {
+            html { font-size: 18px; }
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+        
+        /* Custom dark navy blue color - extracted from image */
+        :root {
+            --navy-dark: #0f172a;
+            --navy-darker: #0b1221;
+        }
+        
+        /* Loading skeleton animation */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        
+        /* Responsive text utilities */
+        .text-responsive-xs { font-size: clamp(0.75rem, 2vw, 0.875rem); }
+        .text-responsive-sm { font-size: clamp(0.875rem, 2.5vw, 1rem); }
+        .text-responsive-base { font-size: clamp(1rem, 3vw, 1.125rem); }
+        .text-responsive-lg { font-size: clamp(1.125rem, 4vw, 1.5rem); }
+        .text-responsive-xl { font-size: clamp(1.5rem, 5vw, 2rem); }
+        .text-responsive-2xl { font-size: clamp(2rem, 6vw, 3rem); }
+        .text-responsive-3xl { font-size: clamp(2.5rem, 8vw, 4rem); }
+        .text-responsive-4xl { font-size: clamp(3rem, 10vw, 5rem); }
+        .text-responsive-5xl { font-size: clamp(3.5rem, 12vw, 6rem); }
+        
+        /* Hero title specific sizing - reduced */
+        .hero-title-main { 
+            font-size: clamp(2.5rem, 8vw, 4.5rem); 
+            line-height: 1.1;
+        }
+        .hero-title-sub { 
+            font-size: clamp(1.75rem, 5vw, 3rem); 
+            line-height: 1.2;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .bg-gradient-orange {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.2);
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .project-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+        
+        .nav-scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #f97316;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float-animation { 
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* UPDATED Hero background with company image */
+        .hero-bg {
+            background-image: url('https://github.com/Affectionate200/INFRATEK/blob/main/founded%202022.jpg?raw=true');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        
+        /* Fallback background color while image loads */
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            z-index: -1;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+                background-position: center center;
+            }
+        }
+        
+        /* Enhanced overlay for better text readability over custom image */
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.7) 50%, rgba(15, 23, 42, 0.5) 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-overlay {
+                background: linear-gradient(to bottom, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.8) 100%);
+            }
+        }
+        
+        /* YouTube Shorts responsive container */
+        .youtube-shorts-container {
+            position: relative;
+            width: 100%;
+            max-width: min(400px, 90vw);
+            margin: 0 auto;
+            aspect-ratio: 9/16;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            background: #000;
+        }
+        
+        .youtube-shorts-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .gallery-img {
+            transition: transform 0.5s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .project-card:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        /* Container adjustments */
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .container {
+                max-width: 640px;
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 768px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1024px;
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .container {
+                max-width: 1280px;
+            }
+        }
+        
+        /* Prevent horizontal overflow */
+        .prevent-overflow {
+            max-width: 100%;
+            overflow-x: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* Responsive padding utilities */
+        .section-padding {
+            padding-top: clamp(3rem, 8vw, 6rem);
+            padding-bottom: clamp(3rem, 8vw, 6rem);
+        }
+        
+        /* Ensure images don't overflow */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* Touch-friendly buttons on mobile */
+        @media (max-width: 768px) {
+            button, a {
+                min-height: 44px;
+                min-width: 44px;
+            }
+        }
+        
+        /* Form validation styles */
+        .form-input.error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        
+        .form-input.success {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Skip to content link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #f97316;
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        /* Focus visible for keyboard navigation */
+        *:focus-visible {
+            outline: 2px solid #f97316;
+            outline-offset: 2px;
+        }
+
+        /* Stats counter animation */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-item {
+            animation: countUp 0.6s ease-out forwards;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.1s; }
+        .stat-item:nth-child(2) { animation-delay: 0.2s; }
+        .stat-item:nth-child(3) { animation-delay: 0.3s; }
+        .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Project caption styles */
+        .project-caption {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-white text-[#0f172a] overflow-x-hidden">
+    <!-- Skip to content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-3 md:py-4 bg-[#0f172a]/90 backdrop-blur-sm" role="navigation" aria-label="Main navigation">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2 md:space-x-3">
+                <!-- LOGO -->
+                <img src="https://github.com/Affectionate200/INFRATEK/blob/main/co%20logo.jpg?raw=true" 
+                     alt="INFRATEK Developments Ltd Logo" 
+                     class="h-10 md:h-12 w-auto bg-white rounded-lg p-1"
+                     loading="eager"
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23f97316%22/%3E%3Ctext x=%2250%22 y=%2250%22 font-family=%22Arial%22 font-size=%2214%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22%3EINFRATEK%3C/text%3E%3C/svg%3E'">
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                <a href="#about" class="nav-link text-white/80 hover:text-orange-500 transition-colors text-sm lg:text-base font-medium">About</a>
+                <a href="#portfolio" class="nav-link text-white/80 hover:text-orange-500 transition-colors text-sm lg:text-base font-medium">Projects</a>
+                <a href="#services" class="nav-link text-white/80 hover:text-orange-500 transition-colors text-sm lg:text-base font-medium">Services</a>
+                <a href="#director" class="nav-link text-white/80 hover:text-orange-500 transition-colors text-sm lg:text-base font-medium">Our Director</a>
+                <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-white px-4 lg:px-6 py-2 lg:py-2.5 rounded-full text-sm lg:text-base font-medium transition-all transform hover:scale-105">Contact Us</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-white p-2" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-[#0f172a] border-t border-orange-500/20" role="menu">
+            <div class="flex flex-col p-4 md:p-6 space-y-3 md:space-y-4">
+                <a href="#about" class="text-white/80 hover:text-orange-500 transition-colors py-2" role="menuitem">About</a>
+                <a href="#portfolio" class="text-white/80 hover:text-orange-500 transition-colors py-2" role="menuitem">Projects</a>
+                <a href="#services" class="text-white/80 hover:text-orange-500 transition-colors py-2" role="menuitem">Services</a>
+                <a href="#director" class="text-white/80 hover:text-orange-500 transition-colors py-2" role="menuitem">Our Director</a>
+                <a href="#contact" class="text-orange-500 font-medium py-2" role="menuitem">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section with Custom Background -->
+        <section class="relative min-h-screen flex items-center hero-bg overflow-hidden pt-16 md:pt-20" aria-label="Hero section">
+            <!-- Enhanced overlay for better text readability -->
+            <div class="hero-overlay absolute inset-0"></div>
+            
+            <div class="container mx-auto relative z-10 py-8 md:py-0">
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <div class="gsap-hero-text text-center md:text-left prevent-overflow">
+                        <!-- Updated Hero Title Layout -->
+                        <h1 class="font-bold text-white leading-tight mb-4 md:mb-6">
+                            <span class="hero-title-main block">INFRATEK</span>
+                            <span class="hero-title-sub block text-orange-500">DEVELOPMENTS LTD</span>
+                        </h1>
+                        <p class="text-responsive-lg text-white/90 mb-3 md:mb-4 font-medium italic">
+                            Where Integrity Meets Infrastructure
+                        </p>
+                        <p class="text-responsive-base text-white/80 mb-6 md:mb-8 max-w-lg mx-auto md:mx-0 leading-relaxed px-4 md:px-0">
+                            A forward-thinking construction and real estate company delivering structurally sound, aesthetically refined, and technologically advanced developments in Nigeria.
+                        </p>
+                        <div class="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4 justify-center md:justify-start px-4 md:px-0">
+                            <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-bold transition-all transform hover:scale-105 text-responsive-sm text-center focus:ring-2 focus:ring-orange-300 shadow-lg">
+                                Start Your Project
+                            </a>
+                            <a href="#portfolio" class="border-2 border-white text-white hover:bg-white hover:text-[#0f172a] px-6 md:px-8 py-3 md:py-4 rounded-full font-bold transition-all text-responsive-sm text-center focus:ring-2 focus:ring-white backdrop-blur-sm bg-white/10">
+                                View Our Work
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex justify-center items-center gsap-hero-image relative px-4">
+                        <!-- LOGO (Hero section) -->
+                        <img src="https://github.com/Affectionate200/INFRATEK/blob/main/co%20logo.jpg?raw=true" 
+                             alt="INFRATEK Developments Ltd Logo" 
+                             class="w-full max-w-[200px] lg:max-w-xs bg-white rounded-2xl p-3 md:p-4 shadow-2xl float-animation"
+                             loading="lazy"
+                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%23f97316%22/%3E%3Ctext x=%22150%22 y=%22150%22 font-family=%22Arial%22 font-size=%2224%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22%3EINFRATEK%3C/text%3E%3C/svg%3E'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-8 md:py-12 bg-[#0f172a] border-y border-orange-500/20" aria-labelledby="stats-heading">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                    <div class="stat-item text-center p-4 md:p-6 bg-white/5 rounded-2xl border border-white/10 hover:border-orange-500/50 transition-all">
+                        <div class="text-3xl md:text-4xl mb-2">🏗️</div>
+                        <div class="text-3xl md:text-5xl font-bold text-orange-500 mb-2">15+</div>
+                        <div class="text-white/80 text-responsive-sm font-medium">Projects Completed</div>
+                    </div>
+                    <div class="stat-item text-center p-4 md:p-6 bg-white/5 rounded-2xl border border-white/10 hover:border-orange-500/50 transition-all">
+                        <div class="text-3xl md:text-4xl mb-2">👷</div>
+                        <div class="text-3xl md:text-5xl font-bold text-orange-500 mb-2">25+</div>
+                        <div class="text-white/80 text-responsive-sm font-medium">Expert Team Members</div>
+                    </div>
+                    <div class="stat-item text-center p-4 md:p-6 bg-white/5 rounded-2xl border border-white/10 hover:border-orange-500/50 transition-all">
+                        <div class="text-3xl md:text-4xl mb-2">📅</div>
+                        <div class="text-3xl md:text-5xl font-bold text-orange-500 mb-2">3+</div>
+                        <div class="text-white/80 text-responsive-sm font-medium">Years Experience</div>
+                    </div>
+                    <div class="stat-item text-center p-4 md:p-6 bg-white/5 rounded-2xl border border-white/10 hover:border-orange-500/50 transition-all">
+                        <div class="text-3xl md:text-4xl mb-2">😊</div>
+                        <div class="text-3xl md:text-5xl font-bold text-orange-500 mb-2">100%</div>
+                        <div class="text-white/80 text-responsive-sm font-medium">Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-padding bg-white" aria-labelledby="about-heading">
+            <div class="container mx-auto">
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <div class="gsap-section prevent-overflow">
+                        <span class="text-orange-500 font-bold tracking-wider uppercase text-responsive-xs">About Our Company</span>
+                        <h2 id="about-heading" class="font-bold text-[#0f172a] mt-3 md:mt-4 mb-4 md:mb-6 text-responsive-3xl">Building Trust,<br>Delivering Excellence</h2>
+                        <p class="text-gray-600 mb-4 md:mb-6 leading-relaxed text-responsive-base">
+                            Infratek Developments is a forward-thinking construction and real estate company focused on delivering structurally sound, aesthetically refined, and technologically advanced developments.
+                        </p>
+                        <p class="text-gray-600 mb-4 md:mb-6 leading-relaxed text-responsive-sm">
+                            Established in 2022 as Affectionate Realty, we expanded our services and rebranded to Infratek Developments Ltd in 2025. With roots in engineering precision and a passion for lasting value, we specialize in residential, commercial, and infrastructure projects—where quality meets innovation.
+                        </p>
+                        
+                        <div class="space-y-3 md:space-y-4 mb-6 md:mb-8">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0" aria-hidden="true"></div>
+                                <span class="text-gray-700 text-responsive-sm">Modern equipment & construction tools</span>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0" aria-hidden="true"></div>
+                                <span class="text-gray-700 text-responsive-sm">Skilled workforce: engineers, architects, artisans</span>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0" aria-hidden="true"></div>
+                                <span class="text-gray-700 text-responsive-sm">Technology-driven (AutoCAD, Revit, Primavera, drone surveying)</span>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0" aria-hidden="true"></div>
+                                <span class="text-gray-700 text-responsive-sm">Strict adherence to safety, quality, and environmental regulations</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 md:space-y-6 gsap-section mt-8 md:mt-0">
+                        <div class="bg-gray-50 p-6 md:p-8 rounded-2xl border-l-4 border-orange-500">
+                            <h3 class="font-bold text-[#0f172a] mb-3 md:mb-4 flex items-center text-responsive-xl">
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-orange-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                Vision
+                            </h3>
+                            <p class="text-gray-600 leading-relaxed text-responsive-sm">
+                                To build sustainable structures and thriving communities through innovation, integrity, and excellence in engineering and real estate.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-6 md:p-8 rounded-2xl border-l-4 border-orange-500">
+                            <h3 class="font-bold text-[#0f172a] mb-3 md:mb-4 flex items-center text-responsive-xl">
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-orange-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                Mission
+                            </h3>
+                            <ul class="text-gray-600 space-y-2 text-responsive-sm">
+                                <li>• Deliver high-quality construction services on time and within budget</li>
+                                <li>• Use cutting-edge technology and global best practices</li>
+                                <li>• Create real estate products with long-term value</li>
+                                <li>• Contribute positively to urban development and economic growth</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section-padding bg-[#0f172a] text-white" aria-labelledby="services-heading">
+            <div class="container mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 gsap-section px-4">
+                    <span class="text-orange-500 font-bold tracking-wider uppercase text-responsive-xs">What We Offer</span>
+                    <h2 id="services-heading" class="font-bold mt-3 md:mt-4 mb-4 md:mb-6 text-responsive-3xl">Our Services</h2>
+                    <p class="text-gray-400 text-responsive-base">We provide end-to-end civil construction and real estate solutions across public and private sectors in Nigeria.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 px-4 sm:px-0">
+                    <article class="service-card bg-white/5 border border-white/10 p-6 md:p-8 rounded-2xl transition-all duration-300 hover:border-orange-500/50 gsap-card">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-4 md:mb-6" aria-hidden="true">
+                            <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold mb-2 md:mb-3 text-responsive-lg">Building Construction</h3>
+                        <p class="text-gray-400 text-responsive-sm">Residential, commercial, and industrial buildings with modern techniques.</p>
+                    </article>
+
+                    <article class="service-card bg-white/5 border border-white/10 p-6 md:p-8 rounded-2xl transition-all duration-300 hover:border-orange-500/50 gsap-card">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-4 md:mb-6" aria-hidden="true">
+                            <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0121 18.382V7.618a1 1 0 01-.806-.984A3 3 0 0015 6m0 13V6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold mb-2 md:mb-3 text-responsive-lg">Infrastructure Projects</h3>
+                        <p class="text-gray-400 text-responsive-sm">Roads, bridges, culverts, retaining walls, and public infrastructure.</p>
+                    </article>
+
+                    <article class="service-card bg-white/5 border border-white/10 p-6 md:p-8 rounded-2xl transition-all duration-300 hover:border-orange-500/50 gsap-card">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-4 md:mb-6" aria-hidden="true">
+                            <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold mb-2 md:mb-3 text-responsive-lg">Concrete Works</h3>
+                        <p class="text-gray-400 text-responsive-sm">Reinforced concrete structures, formwork, and foundations.</p>
+                    </article>
+
+                    <article class="service-card bg-white/5 border border-white/10 p-6 md:p-8 rounded-2xl transition-all duration-300 hover:border-orange-500/50 gsap-card">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-4 md:mb-6" aria-hidden="true">
+                            <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold mb-2 md:mb-3 text-responsive-lg">Project Management</h3>
+                        <p class="text-gray-400 text-responsive-sm">Site planning, scheduling, execution, and supervision.</p>
+                    </article>
+
+                    <article class="service-card bg-white/5 border border-white/10 p-6 md:p-8 rounded-2xl transition-all duration-300 hover:border-orange-500/50 gsap-card">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-4 md:mb-6" aria-hidden="true">
+                            <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold mb-2 md:mb-3 text-responsive-lg">Estate Development</h3>
+                        <p class="text-gray-400 text-responsive-sm">Residential estates, gated communities, and mixed-use developments.</p>
+                    </article>
+
+                    <article class="service-card bg-white/5 border border-white/10 p-6 md:p-8 rounded-2xl transition-all duration-300 hover:border-orange-500/50 gsap-card">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-4 md:mb-6" aria-hidden="true">
+                            <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold mb-2 md:mb-3 text-responsive-lg">Property Sales & Leasing</h3>
+                        <p class="text-gray-400 text-responsive-sm">Listing, selling, and renting of commercial and residential properties.</p>
+                    </article>
+
+                    <!-- Quality Construction Materials Supply -->
+                    <article class="service-card bg-white/5 border border-white/10 p-6 md:p-8 rounded-2xl transition-all duration-300 hover:border-orange-500/50 gsap-card lg:col-span-3 sm:col-span-2">
+                        <div class="flex flex-col md:flex-row md:items-start gap-4 md:gap-6">
+                            <div class="w-12 h-12 md:w-16 md:h-16 bg-orange-500 rounded-2xl flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold mb-2 md:mb-3 text-responsive-lg">Quality Construction Materials Supply</h3>
+                                <p class="text-gray-400 text-responsive-sm mb-3">Premium building materials delivered to your site. We supply cement, steel reinforcements, granite, sand, blocks, roofing sheets, and finishing materials sourced from trusted manufacturers.</p>
+                                <ul class="text-gray-400 text-responsive-xs space-y-1">
+                                    <li class="flex items-center gap-2"><span class="text-orange-500">✓</span> Certified quality materials</li>
+                                    <li class="flex items-center gap-2"><span class="text-orange-500">✓</span> Competitive wholesale pricing</li>
+                                    <li class="flex items-center gap-2"><span class="text-orange-500">✓</span> Reliable delivery to site</li>
+                                    <li class="flex items-center gap-2"><span class="text-orange-500">✓</span> Bulk order discounts available</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="mt-8 md:mt-12 text-center px-4">
+                    <p class="text-gray-400 text-responsive-sm">Also offering: Structural Rehabilitation, Joint Ventures & Facility Management</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section-padding bg-white" aria-labelledby="portfolio-heading">
+            <div class="container mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 gsap-section px-4">
+                    <span class="text-orange-500 font-bold tracking-wider uppercase text-responsive-xs">Our Portfolio</span>
+                    <h2 id="portfolio-heading" class="font-bold text-[#0f172a] mt-3 md:mt-4 mb-4 md:mb-6 text-responsive-3xl">Featured Projects</h2>
+                    <p class="text-gray-600 text-responsive-base">Explore our collection of construction and real estate projects across Ibadan and Oyo State.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 px-4 sm:px-0">
+                    <!-- PROJECT 1 - Stage 1: Construction (March 2024) -->
+                    <figure class="project-card group relative overflow-hidden rounded-2xl cursor-pointer gsap-card bg-gray-100">
+                        <div class="aspect-[4/3] sm:aspect-square lg:aspect-[4/3] overflow-hidden">
+                            <img src="https://github.com/Affectionate200/INFRATEK/blob/main/ongoing-projects.jpg?raw=true" 
+                                 alt="5-Bedroom Luxury Duplex at construction stage in Ibadan" 
+                                 class="gallery-img"
+                                 loading="lazy"
+                                 onerror="this.parentElement.classList.add('skeleton')">
+                        </div>
+                        <figcaption class="project-overlay absolute inset-0 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-4 md:p-6">
+                            <span class="text-orange-400 text-responsive-xs font-bold mb-1 md:mb-2">Stage 1: Construction</span>
+                            <h3 class="text-white font-bold text-responsive-lg">5-Bedroom Luxury Duplex</h3>
+                            <p class="text-white/80 text-responsive-xs mt-1">📍 Jericho, Ibadan | 📅 March 2024</p>
+                            <p class="text-white/70 text-responsive-xs mt-1">Block work and concrete framework stage with bamboo scaffolding. Reinforced concrete columns and suspended floors completed.</p>
+                        </figcaption>
+                        <div class="project-caption absolute bottom-0 left-0 right-0 p-3 md:hidden">
+                            <p class="text-white text-xs font-medium">5-Bedroom Duplex • Jericho, Ibadan • March 2024</p>
+                        </div>
+                    </figure>
+                    
+                    <!-- PROJECT 2 - Stage 2: Finishing (June 2024) -->
+                    <figure class="project-card group relative overflow-hidden rounded-2xl cursor-pointer gsap-card bg-gray-100">
+                        <div class="aspect-[4/3] sm:aspect-square lg:aspect-[4/3] overflow-hidden">
+                            <img src="https://github.com/Affectionate200/INFRATEK/blob/main/semi%20completed%20projects.jpg?raw=true" 
+                                 alt="5-Bedroom Luxury Duplex at finishing stage in Ibadan" 
+                                 class="gallery-img"
+                                 loading="lazy"
+                                 onerror="this.parentElement.classList.add('skeleton')">
+                        </div>
+                        <figcaption class="project-overlay absolute inset-0 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-4 md:p-6">
+                            <span class="text-orange-400 text-responsive-xs font-bold mb-1 md:mb-2">Stage 2: Finishing</span>
+                            <h3 class="text-white font-bold text-responsive-lg">5-Bedroom Luxury Duplex</h3>
+                            <p class="text-white/80 text-responsive-xs mt-1">📍 Jericho, Ibadan | 📅 June 2024</p>
+                            <p class="text-white/70 text-responsive-xs mt-1">External plastering, window installation, and roofing completed. Interior finishing and electrical works in progress.</p>
+                        </figcaption>
+                        <div class="project-caption absolute bottom-0 left-0 right-0 p-3 md:hidden">
+                            <p class="text-white text-xs font-medium">5-Bedroom Duplex • Jericho, Ibadan • June 2024</p>
+                        </div>
+                    </figure>
+                    
+                    <!-- PROJECT 3 - Stage 3: Completed (January 2025) -->
+                    <figure class="project-card group relative overflow-hidden rounded-2xl cursor-pointer gsap-card bg-gray-100">
+                        <div class="aspect-[4/3] sm:aspect-square lg:aspect-[4/3] overflow-hidden">
+                            <img src="https://github.com/Affectionate200/INFRATEK/blob/main/completed%20project.jpg?raw=true" 
+                                 alt="5-Bedroom Luxury Duplex completed in Ibadan" 
+                                 class="gallery-img"
+                                 loading="lazy"
+                                 onerror="this.parentElement.classList.add('skeleton')">
+                        </div>
+                        <figcaption class="project-overlay absolute inset-0 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-4 md:p-6">
+                            <span class="text-orange-400 text-responsive-xs font-bold mb-1 md:mb-2">Stage 3: Completed</span>
+                            <h3 class="text-white font-bold text-responsive-lg">5-Bedroom Luxury Duplex</h3>
+                            <p class="text-white/80 text-responsive-xs mt-1">📍 Jericho, Ibadan | 📅 January 2025</p>
+                            <p class="text-white/70 text-responsive-xs mt-1">Fully completed with premium finishing, security fence, automated gate, painted exterior, and landscaped surroundings. Client handed over.</p>
+                        </figcaption>
+                        <div class="project-caption absolute bottom-0 left-0 right-0 p-3 md:hidden">
+                            <p class="text-white text-xs font-medium">5-Bedroom Duplex • Jericho, Ibadan • Jan 2025</p>
+                        </div>
+                    </figure>
+
+                    <!-- PROJECT 4 - INFRATEK Estate Phase 1 -->
+                    <figure class="project-card group relative overflow-hidden rounded-2xl cursor-pointer gsap-card bg-gray-100">
+                        <div class="aspect-[4/3] sm:aspect-square lg:aspect-[4/3] overflow-hidden">
+                            <img src="https://github.com/Affectionate200/INFRATEK/blob/main/Completed%20projects.jpg?raw=true" 
+                                 alt="Modern Estate Development with 3-Bedroom Bungalows in Ibadan" 
+                                 class="gallery-img"
+                                 loading="lazy"
+                                 onerror="this.parentElement.classList.add('skeleton')">
+                        </div>
+                        <figcaption class="project-overlay absolute inset-0 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-4 md:p-6">
+                            <span class="text-orange-400 text-responsive-xs font-bold mb-1 md:mb-2">Completed</span>
+                            <h3 class="text-white font-bold text-responsive-lg">INFRATEK Estate Phase 1</h3>
+                            <p class="text-white/80 text-responsive-xs mt-1">📍 Moniya, Ibadan | 📅 November 2024</p>
+                            <p class="text-white/70 text-responsive-xs mt-1">Modern estate development featuring contemporary 3-bedroom bungalows with open floor plans and smart home features.</p>
+                        </figcaption>
+                        <div class="project-caption absolute bottom-0 left-0 right-0 p-3 md:hidden">
+                            <p class="text-white text-xs font-medium">INFRATEK Estate Phase 1 • Moniya, Ibadan • Nov 2024</p>
+                        </div>
+                    </figure>
+
+                    <!-- PROJECT 5 - Contemporary 3-Bedroom Bungalow -->
+                    <figure class="project-card group relative overflow-hidden rounded-2xl cursor-pointer gsap-card bg-gray-100">
+                        <div class="aspect-[4/3] sm:aspect-square lg:aspect-[4/3] overflow-hidden">
+                            <img src="https://github.com/Affectionate200/INFRATEK/blob/main/project-completedg.jpg?raw=true" 
+                                 alt="Contemporary 3-Bedroom Bungalow completed in Ibadan" 
+                                 class="gallery-img"
+                                 loading="lazy"
+                                 onerror="this.parentElement.classList.add('skeleton')">
+                        </div>
+                        <figcaption class="project-overlay absolute inset-0 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-4 md:p-6">
+                            <span class="text-orange-400 text-responsive-xs font-bold mb-1 md:mb-2">Completed</span>
+                            <h3 class="text-white font-bold text-responsive-lg">Contemporary 3-Bedroom Bungalow</h3>
+                            <p class="text-white/80 text-responsive-xs mt-1">📍 Moniya, Ibadan | 📅 October 2024</p>
+                            <p class="text-white/70 text-responsive-xs mt-1">Single-story modern residence with minimalist design, interlocking pavement, and landscaped surroundings.</p>
+                        </figcaption>
+                        <div class="project-caption absolute bottom-0 left-0 right-0 p-3 md:hidden">
+                            <p class="text-white text-xs font-medium">3-Bedroom Bungalow • Moniya, Ibadan • Oct 2024</p>
+                        </div>
+                    </figure>
+
+                    <!-- View More Card -->
+                    <div class="bg-orange-500 rounded-2xl p-6 md:p-8 flex flex-col justify-center items-center text-center text-white gsap-card aspect-[4/3] sm:aspect-square lg:aspect-[4/3]">
+                        <div class="text-4xl md:text-5xl mb-3 md:mb-4" aria-hidden="true">🏗️</div>
+                        <h3 class="font-bold mb-2 text-responsive-xl">More Projects</h3>
+                        <p class="mb-4 md:mb-6 text-responsive-sm px-2">We have many more projects in our portfolio.</p>
+                        <a href="#contact" class="bg-white text-orange-500 px-4 md:px-6 py-2 md:py-3 rounded-full font-bold hover:bg-gray-100 transition-all text-responsive-sm focus:ring-2 focus:ring-white">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Director Introduction Section -->
+        <section id="director" class="section-padding bg-gray-50" aria-labelledby="director-heading">
+            <div class="container mx-auto">
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <div class="gsap-section prevent-overflow px-4 md:px-0">
+                        <span class="text-orange-500 font-bold tracking-wider uppercase text-responsive-xs">Leadership</span>
+                        <h2 id="director-heading" class="font-bold text-[#0f172a] mt-3 md:mt-4 mb-4 md:mb-6 text-responsive-3xl">Meet Our Director</h2>
+                        <p class="text-gray-600 mb-4 md:mb-6 leading-relaxed text-responsive-base">
+                            Get to know the visionary leadership behind INFRATEK DEVELOPMENTS LTD. Our director shares insights into our company values, service philosophy, and commitment to excellence in every project we undertake.
+                        </p>
+                        <ul class="space-y-3 md:space-y-4 mb-6 md:mb-8">
+                            <li class="flex items-start space-x-3">
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-orange-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700 text-responsive-sm">Personal introduction to our company mission and vision</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-orange-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700 text-responsive-sm">Overview of our comprehensive construction and real estate services</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-orange-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-700 text-responsive-sm">Our commitment to quality, integrity, and client satisfaction</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-flex items-center justify-center space-x-2 bg-orange-500 hover:bg-orange-600 text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-bold transition-all transform hover:scale-105 text-responsive-sm w-full sm:w-auto focus:ring-2 focus:ring-orange-300">
+                            <span>Discuss Your Project</span>
+                            <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <div class="flex justify-center gsap-section px-4 md:px-0">
+                        <div class="youtube-shorts-container">
+                            <iframe 
+                                src="https://www.youtube.com/embed/AlDaS_cZAJ4?rel=0&modestbranding=1&playsinline=1&autoplay=0" 
+                                title="Company Director Introduction"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="section-padding bg-[#0f172a] text-white" aria-labelledby="why-us-heading">
+            <div class="container mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 gsap-section px-4">
+                    <span class="text-orange-500 font-bold tracking-wider uppercase text-responsive-xs">Why Us</span>
+                    <h2 id="why-us-heading" class="font-bold mt-3 md:mt-4 mb-4 md:mb-6 text-responsive-3xl">Our Competitive Advantages</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 px-4 sm:px-0">
+                    <article class="border border-white/20 p-5 md:p-6 rounded-xl hover:border-orange-500 transition-colors gsap-card">
+                        <div class="text-orange-500 text-2xl md:text-3xl mb-3 md:mb-4" aria-hidden="true">01</div>
+                        <h3 class="font-bold mb-2 text-responsive-lg">Turnkey Delivery</h3>
+                        <p class="text-gray-400 text-responsive-sm">Design → Build → Manage under one roof</p>
+                    </article>
+                    
+                    <article class="border border-white/20 p-5 md:p-6 rounded-xl hover:border-orange-500 transition-colors gsap-card">
+                        <div class="text-orange-500 text-2xl md:text-3xl mb-3 md:mb-4" aria-hidden="true">02</div>
+                        <h3 class="font-bold mb-2 text-responsive-lg">Integrated Services</h3>
+                        <p class="text-gray-400 text-responsive-sm">Construction + Real Estate capabilities</p>
+                    </article>
+                    
+                    <article class="border border-white/20 p-5 md:p-6 rounded-xl hover:border-orange-500 transition-colors gsap-card">
+                        <div class="text-orange-500 text-2xl md:text-3xl mb-3 md:mb-4" aria-hidden="true">03</div>
+                        <h3 class="font-bold mb-2 text-responsive-lg">Quality Focus</h3>
+                        <p class="text-gray-400 text-responsive-sm">Transparency and accountability in all projects</p>
+                    </article>
+                    
+                    <article class="border border-white/20 p-5 md:p-6 rounded-xl hover:border-orange-500 transition-colors gsap-card">
+                        <div class="text-orange-500 text-2xl md:text-3xl mb-3 md:mb-4" aria-hidden="true">04</div>
+                        <h3 class="font-bold mb-2 text-responsive-lg">Green Building</h3>
+                        <p class="text-gray-400 text-responsive-sm">Sustainable and eco-friendly techniques</p>
+                    </article>
+                    
+                    <article class="border border-white/20 p-5 md:p-6 rounded-xl hover:border-orange-500 transition-colors gsap-card">
+                        <div class="text-orange-500 text-2xl md:text-3xl mb-3 md:mb-4" aria-hidden="true">05</div>
+                        <h3 class="font-bold mb-2 text-responsive-lg">Strong Network</h3>
+                        <p class="text-gray-400 text-responsive-sm">Consultants, suppliers, and contractors</p>
+                    </article>
+                    
+                    <article class="border border-white/20 p-5 md:p-6 rounded-xl hover:border-orange-500 transition-colors gsap-card">
+                        <div class="text-orange-500 text-2xl md:text-3xl mb-3 md:mb-4" aria-hidden="true">06</div>
+                        <h3 class="font-bold mb-2 text-responsive-lg">Future Ready</h3>
+                        <p class="text-gray-400 text-responsive-sm">Smart building design and digital systems</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Target Clients -->
+        <section class="section-padding bg-white" aria-labelledby="clients-heading">
+            <div class="container mx-auto">
+                <div class="text-center mb-12 md:mb-16 gsap-section px-4">
+                    <span class="text-orange-500 font-bold tracking-wider uppercase text-responsive-xs">Partnerships</span>
+                    <h2 id="clients-heading" class="font-bold text-[#0f172a] mt-3 md:mt-4 text-responsive-3xl">Target Clients & Partners</h2>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4 lg:gap-6 px-4 sm:px-0">
+                    <div class="bg-gray-50 p-4 md:p-6 rounded-xl text-center border-2 border-transparent hover:border-orange-500 transition-all gsap-card">
+                        <div class="text-3xl md:text-4xl mb-2" aria-hidden="true">🏠</div>
+                        <p class="font-medium text-responsive-xs">Private Homeowners</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 md:p-6 rounded-xl text-center border-2 border-transparent hover:border-orange-500 transition-all gsap-card">
+                        <div class="text-3xl md:text-4xl mb-2" aria-hidden="true">🏢</div>
+                        <p class="font-medium text-responsive-xs">Corporate Organizations</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 md:p-6 rounded-xl text-center border-2 border-transparent hover:border-orange-500 transition-all gsap-card">
+                        <div class="text-3xl md:text-4xl mb-2" aria-hidden="true">🏛️</div>
+                        <p class="font-medium text-responsive-xs">Government Agencies</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 md:p-6 rounded-xl text-center border-2 border-transparent hover:border-orange-500 transition-all gsap-card">
+                        <div class="text-3xl md:text-4xl mb-2" aria-hidden="true">💼</div>
+                        <p class="font-medium text-responsive-xs">Real Estate Investors</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 md:p-6 rounded-xl text-center border-2 border-transparent hover:border-orange-500 transition-all gsap-card">
+                        <div class="text-3xl md:text-4xl mb-2" aria-hidden="true">🤝</div>
+                        <p class="font-medium text-responsive-xs">NGOs & Development Agencies</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 md:p-6 rounded-xl text-center border-2 border-transparent hover:border-orange-500 transition-all gsap-card">
+                        <div class="text-3xl md:text-4xl mb-2" aria-hidden="true">🌾</div>
+                        <p class="font-medium text-responsive-xs">Landowners</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Goals -->
+        <section class="section-padding bg-orange-500 text-white" aria-labelledby="goals-heading">
+            <div class="container mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 gsap-section px-4">
+                    <span class="text-white/80 font-bold tracking-wider uppercase text-responsive-xs">Looking Ahead</span>
+                    <h2 id="goals-heading" class="font-bold mt-3 md:mt-4 mb-4 md:mb-6 text-responsive-3xl">Future Development Goals</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8 px-4 sm:px-0">
+                    <article class="bg-white/10 backdrop-blur p-5 md:p-6 rounded-xl border border-white/20 gsap-card">
+                        <div class="text-2xl md:text-3xl mb-3 md:mb-4" aria-hidden="true">🏘️</div>
+                        <h3 class="font-bold mb-2 text-responsive-lg">INFRATEK HOMES</h3>
+                        <p class="text-white/80 text-responsive-xs">Launch branded residential estate series</p>
+                    </article>
+                    
+                    <article class="bg-white/10 backdrop-blur p-5 md:p-6 rounded-xl border border-white/20 gsap-card">
+                        <div class="text-2xl md:text-3xl mb-3 md:mb-4" aria-hidden="true">🌍</div>
+                        <h3 class="font-bold mb-2 text-responsive-lg">Regional Expansion</h3>
+                        <p class="text-white/80 text-responsive-xs">Satellite branches across regions</p>
+                    </article>
+                    
+                    <article class="bg-white/10 backdrop-blur p-5 md:p-6 rounded-xl border border-white/20 gsap-card">
+                        <div class="text-2xl md:text-3xl mb-3 md:mb-4" aria-hidden="true">🌱</div>
+                        <h3 class="font-bold mb-2 text-responsive-lg">Eco-Friendly Leadership</h3>
+                        <p class="text-white/80 text-responsive-xs">Smart and green building design</p>
+                    </article>
+                    
+                    <article class="bg-white/10 backdrop-blur p-5 md:p-6 rounded-xl border border-white/20 gsap-card">
+                        <div class="text-2xl md:text-3xl mb-3 md:mb-4" aria-hidden="true">💻</div>
+                        <h3 class="font-bold mb-2 text-responsive-lg">Digital Transformation</h3>
+                        <p class="text-white/80 text-responsive-xs">Digitized project management systems</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding bg-white" aria-labelledby="contact-heading">
+            <div class="container mx-auto">
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                    <div class="gsap-section px-4 md:px-0 prevent-overflow">
+                        <span class="text-orange-500 font-bold tracking-wider uppercase text-responsive-xs">Get In Touch</span>
+                        <h2 id="contact-heading" class="font-bold text-[#0f172a] mt-3 md:mt-4 mb-4 md:mb-6 text-responsive-3xl">Contact Us</h2>
+                        <p class="text-gray-600 mb-6 md:mb-8 text-responsive-base">Have a project in mind? We'd love to hear from you. Reach out to us and let's discuss how we can help bring your vision to life.</p>
+                        
+                        <div class="space-y-4 md:space-y-6">
+                            <div class="flex items-start space-x-3 md:space-x-4">
+                                <div class="w-10 h-10 md:w-12 md:h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                    <svg class="w-5 h-5 md:w-6 md:h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#0f172a] mb-1 text-responsive-sm">Address</h4>
+                                    <p class="text-gray-600 text-responsive-xs">Ajao Complex, S.A Ajao Street, Akobo, Ibadan, Oyo State, Nigeria</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3 md:space-x-4">
+                                <div class="w-10 h-10 md:w-12 md:h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                    <svg class="w-5 h-5 md:w-6 md:h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#0f172a] mb-1 text-responsive-sm">Email</h4>
+                                    <p class="text-gray-600 text-responsive-xs break-all">info@infratekltd.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3 md:space-x-4">
+                                <div class="w-10 h-10 md:w-12 md:h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                    <svg class="w-5 h-5 md:w-6 md:h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#0f172a] mb-1 text-responsive-sm">Phone & WhatsApp</h4>
+                                    <p class="text-gray-600 text-responsive-xs">+234 702 506 7291</p>
+                                    <p class="text-gray-600 text-responsive-xs mt-1">+234 702 687 8317</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3 md:space-x-4">
+                                <div class="w-10 h-10 md:w-12 md:h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                                    <svg class="w-5 h-5 md:w-6 md:h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#0f172a] mb-1 text-responsive-sm">Business Hours</h4>
+                                    <p class="text-gray-600 text-responsive-xs">Monday - Saturday: 8:00 AM - 6:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 md:mt-8 flex flex-col sm:flex-row gap-3 md:gap-4">
+                            <a href="https://wa.me/2347025067291" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-4 md:px-6 py-3 rounded-full font-bold transition-all text-responsive-sm focus:ring-2 focus:ring-green-300">
+                                <svg class="w-4 h-4 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                                </svg>
+                                <span>Chat on WhatsApp</span>
+                            </a>
+                        </div>
+
+                        <div class="mt-4 md:mt-6 flex flex-col sm:flex-row gap-2 sm:gap-4 text-responsive-xs">
+                            <a href="https://tiktok.com/@Infratek_developments" target="_blank" rel="noopener noreferrer" class="text-[#0f172a] hover:text-orange-500 transition-colors font-medium focus:ring-2 focus:ring-orange-300">TikTok: @Infratek_developments</a>
+                            <span class="hidden sm:inline text-gray-300">|</span>
+                            <a href="https://instagram.com/Infratek_developments" target="_blank" rel="noopener noreferrer" class="text-[#0f172a] hover:text-orange-500 transition-colors font-medium focus:ring-2 focus:ring-orange-300">Instagram: @Infratek_developments</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 md:p-8 rounded-3xl border border-gray-200 gsap-section mx-4 md:mx-0">
+                        <form id="contact-form" class="space-y-4 md:space-y-6" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                                <div>
+                                    <label for="firstName" class="block text-responsive-xs font-medium text-gray-700 mb-1 md:mb-2">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" class="form-input w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all text-responsive-sm" placeholder="John" required>
+                                    <span class="error-message" role="alert">Please enter your first name</span>
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block text-responsive-xs font-medium text-gray-700 mb-1 md:mb-2">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" class="form-input w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all text-responsive-sm" placeholder="Doe" required>
+                                    <span class="error-message" role="alert">Please enter your last name</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-responsive-xs font-medium text-gray-700 mb-1 md:mb-2">Email *</label>
+                                <input type="email" id="email" name="email" class="form-input w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all text-responsive-sm" placeholder="john@example.com" required>
+                                <span class="error-message" role="alert">Please enter a valid email address</span>
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-responsive-xs font-medium text-gray-700 mb-1 md:mb-2">Phone</label>
+                                <input type="tel" id="phone" name="phone" class="form-input w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all text-responsive-sm" placeholder="+234 XXX XXX XXXX">
+                            </div>
+                            <div>
+                                <label for="projectType" class="block text-responsive-xs font-medium text-gray-700 mb-1 md:mb-2">Project Type</label>
+                                <select id="projectType" name="projectType" class="form-input w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all text-responsive-sm">
+                                    <option value="">Select a project type</option>
+                                    <option value="building">Building Construction</option>
+                                    <option value="infrastructure">Infrastructure Projects</option>
+                                    <option value="realestate">Real Estate Development</option>
+                                    <option value="property">Property Sales/Leasing</option>
+                                    <option value="management">Project Management</option>
+                                    <option value="materials">Construction Materials Supply</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-responsive-xs font-medium text-gray-700 mb-1 md:mb-2">Message *</label>
+                                <textarea id="message" name="message" rows="4" class="form-input w-full px-3 md:px-4 py-2.5 md:py-3 rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all resize-none text-responsive-sm" placeholder="Tell us about your project..." required></textarea>
+                                <span class="error-message" role="alert">Please enter your message</span>
+                            </div>
+                            <button type="submit" id="submit-btn" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 md:py-4 rounded-xl transition-all transform hover:scale-[1.02] text-responsive-sm focus:ring-2 focus:ring-orange-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-message">Message sent successfully!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#0f172a] text-white py-12 md:py-16 border-t border-white/10" role="contentinfo">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-8 md:mb-12">
+                <div>
+                    <h4 class="font-bold mb-4 md:mb-6 text-responsive-lg">Our Services</h4>
+                    <ul class="space-y-2 md:space-y-3 text-gray-400 text-responsive-sm">
+                        <li><a href="#services" class="hover:text-orange-500 transition-colors focus:ring-2 focus:ring-orange-500">Building Construction</a></li>
+                        <li><a href="#services" class="hover:text-orange-500 transition-colors focus:ring-2 focus:ring-orange-500">Infrastructure Projects</a></li>
+                        <li><a href="#services" class="hover:text-orange-500 transition-colors focus:ring-2 focus:ring-orange-500">Real Estate Development</a></li>
+                        <li><a href="#services" class="hover:text-orange-500 transition-colors focus:ring-2 focus:ring-orange-500">Project Management</a></li>
+                        <li><a href="#services" class="hover:text-orange-500 transition-colors focus:ring-2 focus:ring-orange-500">Property Sales & Leasing</a></li>
+                        <li><a href="#services" class="hover:text-orange-500 transition-colors focus:ring-2 focus:ring-orange-500">Construction Materials Supply</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4 md:mb-6 text-responsive-lg">Connect With Us</h4>
+                    <ul class="space-y-2 md:space-y-3 text-gray-400 text-responsive-sm">
+                        <li>TikTok: @Infratek_developments</li>
+                        <li>Instagram: @Infratek_developments</li>
+                        <li class="break-all">Email: info@infratekltd.com</li>
+                        <li>Phone: +234 702 506 7291</li>
+                        <li>Phone: +234 702 687 8317</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <p class="text-gray-500 text-responsive-xs">&copy; 2026 INFRATEK DEVELOPMENTS LTD. All rights reserved.</p>
+                <p class="text-gray-600 mt-2 md:mt-0 text-responsive-xs">Where Integrity Meets Infrastructure</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', isMenuOpen);
+            
+            // Change icon based on state
+            const svg = mobileMenuBtn.querySelector('svg');
+            if (isMenuOpen) {
+                svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+            } else {
+                svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMenu();
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (isMenuOpen && !navbar.contains(e.target)) {
+                toggleMenu();
+            }
+        });
+
+        // Close menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isMenuOpen) {
+                toggleMenu();
+            }
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+            
+            if (currentScroll > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Active navigation highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+
+                if (scrollPos >= top && scrollPos < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // Form validation and submission
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            toast.className = `toast show ${type === 'error' ? 'bg-red-500' : 'bg-green-500'}`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function validateField(field) {
+            const value = field.value.trim();
+            const errorMsg = field.parentElement.querySelector('.error-message');
+            let isValid = true;
+
+            // Remove existing classes
+            field.classList.remove('error', 'success');
+
+            if (field.hasAttribute('required') && !value) {
+                isValid = false;
+                field.classList.add('error');
+                if (errorMsg) errorMsg.classList.add('show');
+            } else if (field.type === 'email' && value) {
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(value)) {
+                    isValid = false;
+                    field.classList.add('error');
+                    if (errorMsg) errorMsg.classList.add('show');
+                } else {
+                    field.classList.add('success');
+                    if (errorMsg) errorMsg.classList.remove('show');
+                }
+            } else if (value) {
+                field.classList.add('success');
+                if (errorMsg) errorMsg.classList.remove('show');
+            }
+
+            return isValid;
+        }
+
+        // Real-time validation
+        contactForm.querySelectorAll('input, textarea').forEach(field => {
+            field.addEventListener('blur', () => validateField(field));
+            field.addEventListener('input', () => {
+                if (field.classList.contains('error')) {
+                    validateField(field);
+                }
+            });
+        });
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            let isFormValid = true;
+            const requiredFields = contactForm.querySelectorAll('[required]');
+            
+            requiredFields.forEach(field => {
+                if (!validateField(field)) {
+                    isFormValid = false;
+                }
+            });
+
+            if (!isFormValid) {
+                showToast('Please fill in all required fields correctly.', 'error');
+                return;
+            }
+
+            // Simulate form submission
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="inline-flex items-center"><svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Sending...</span>';
+
+            // Simulate API call
+            setTimeout(() => {
+                showToast('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+                contactForm.querySelectorAll('.form-input').forEach(field => {
+                    field.classList.remove('success', 'error');
+                });
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+            }, 1500);
+        });
+
+        // GSAP Animations (only on larger screens for performance)
+        if (window.innerWidth > 768 && typeof gsap !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero animations
+            gsap.from(".gsap-hero-text > *", {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+
+            gsap.from(".gsap-hero-image", {
+                x: 50,
+                opacity: 0,
+                duration: 1.2,
+                delay: 0.5,
+                ease: "power3.out"
+            });
+
+            // Section animations
+            gsap.utils.toArray(".gsap-section").forEach(section => {
+                gsap.from(section, {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: "power3.out"
+                });
+            });
+
+            // Card animations
+            gsap.utils.toArray(".gsap-card").forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.6,
+                    delay: i * 0.1,
+                    ease: "power3.out"
+                });
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80; // Account for fixed header
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                    
+                    if (isMenuOpen) {
+                        toggleMenu();
+                    }
+                }
+            });
+        });
+
+        // Performance: Lazy load images that are below the fold
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            img.removeAttribute('data-src');
+                        }
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>
